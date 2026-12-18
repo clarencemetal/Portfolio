@@ -45,6 +45,35 @@
             font-weight: 600;
         }
     </style>
+    <script>
+        // Images et vidéos : si un fichier n'est pas trouvé dans "Projet/", on essaie l'ancien emplacement
+        // (sans "Projet/", puis le nom du fichier seul). Utile si le site en ligne n'a pas la même structure de dossiers.
+        (function () {
+            function candidates(url) {
+                const out = [];
+                if (url.includes('/Projet/')) {
+                    out.push(url.replace('/Projet/', '/'));
+                    const parts = url.split('/');
+                    const base = url.substring(0, url.indexOf('/Projet/') + 1);
+                    out.push(base + parts[parts.length - 1]);
+                }
+                return out;
+            }
+            document.addEventListener('error', function (e) {
+                const el = e.target;
+                if (!el || !(el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'SOURCE')) return;
+                const url = el.currentSrc || el.src;
+                if (!url) return;
+                if (!el.dataset.orig) el.dataset.orig = url;
+                const tries = candidates(el.dataset.orig);
+                const n = Number(el.dataset.tries || 0);
+                if (n >= tries.length) return;
+                el.dataset.tries = n + 1;
+                el.src = tries[n];
+                if (el.tagName === 'SOURCE' && el.parentElement) el.parentElement.load();
+            }, true);
+        })();
+    </script>
 </head>
 <body class="antialiased text-gray-900 bg-gray-50">
 
