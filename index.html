@@ -235,6 +235,33 @@
             border-bottom: 1px solid #f1f5f9;
         }
         .activity-item:last-child { border-bottom: none; }
+
+        /* ---- Parcours en zigzag ---- */
+        .snake { position: relative; margin: 0 auto; display: grid; }
+        .snake.zig { grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4rem; row-gap: 4.5rem; max-width: 64rem; padding: 1rem 0 2rem; }
+        .snake.zig .snake-item { width: 100%; max-width: 20rem; align-self: start; }
+        .snake.zig .snake-item.side-left  { justify-self: start; }
+        .snake.zig .snake-item.side-right { justify-self: end; }
+        .snake.single { grid-template-columns: minmax(0,1fr); row-gap: 3rem; padding-left: 2rem; }
+        .snake-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+        .snake-svg path.link { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+        .snake-item { position: relative; z-index: 1; }
+        .snake-dot { display: none; }
+        .snake.single .snake-dot {
+            display: block; position: absolute; top: 1.1rem; left: -1.7rem; width: 12px; height: 12px;
+            border-radius: 50%; background: var(--c) !important; border: 0; box-shadow: 0 0 0 4px #f9fafb !important;
+        }
+        .snake .alt-card {
+            display: block; position: relative; height: auto; text-align: left; padding: 0.9rem 1.1rem;
+            background: #fff; border: 1px solid #e5e7eb; border-top: 3px solid var(--c); border-radius: 0.8rem;
+            box-shadow: 0 3px 10px rgba(15,23,42,.05); transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .snake .alt-card h3 { font-size: 0.98rem; line-height: 1.3; margin-top: 0.45rem; color: #111827; }
+        .snake .alt-card p  { font-size: 0.8rem; line-height: 1.45; }
+        .snake .alt-card .toggle-plus-btn { margin-top: 0.6rem; font-size: 0.75rem; padding: 3px 10px; }
+        @media (hover: hover) {
+            .snake .alt-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(15,23,42,.08); }
+        }
     </style>
 </head>
 <body class="font-inter antialiased text-gray-900 bg-gray-50">
@@ -296,7 +323,7 @@
                          alt="Photo de profil de Clarence Borne"
                          class="rounded-full w-28 h-36 sm:w-36 sm:h-44 lg:w-40 lg:h-48 object-cover border-4 border-blue-400 shadow-xl">
                     <span class="absolute left-1/2 -translate-x-1/2 -bottom-3 sm:-bottom-4 bg-blue-600 text-white text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full shadow whitespace-nowrap text-center">
-                        Travail chez Ateliers Busch S.A.
+                        Travail chez Ateliers Busch
                     </span>
                 </div>
 
@@ -342,10 +369,16 @@
                         Commander une section de 30 soldats m'a appris que la technique sans l'humain ne vaut pas grand-chose.
                     </p>
                     <p>
-                        Aujourd'hui, je suis <strong>étudiant en génie mécanique à la HEIA de Fribourg</strong> dans un cursus bilingue
-                        français-allemand. Je m'implique dans des projets qui me font sortir de ma zone de confort :
+                        J'ai ensuite obtenu mon <strong>Bachelor en génie mécanique à la HEIA de Fribourg</strong>, dans un cursus bilingue
+                        français-allemand. Durant ces études, je me suis impliqué dans des projets qui m'ont fait sortir de ma zone de confort :
                         rétro-ingénierie d'un compresseur sur Siemens NX, conception d'un robot pour <strong>Eurobot</strong>
                         — un projet qui m'a plongé dans la programmation et l'électronique avec beaucoup d'enthousiasme.
+                    </p>
+                    <p>
+                        Depuis le 1<sup>er</sup> août 2026, je travaille chez <strong>Ateliers Busch à Chevenez</strong> en tant que
+                        <strong>référent technique R&amp;D</strong> pour les pompes à vide à vis sèche de la gamme COBRA.
+                        J'y coordonne des activités techniques, assure une veille technologique et participe au développement
+                        de cette technologie, tout en prenant part à un groupe de travail dédié à l'intelligence artificielle.
                     </p>
                     
                 </div>
@@ -357,93 +390,91 @@
         <!-- ============================================================ -->
         <section id="parcours">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center fade-in">Mon Parcours</h2>
-            <div class="alt-timeline">
+            <div class="snake" id="snake">
+                <svg class="snake-svg" id="snake-svg" aria-hidden="true">
+                    <defs>
+                        </defs>
+                    <g id="snake-lines"></g>
+                </svg>
 
                 <!-- 0 : Atelier Busch (poste actuel) -->
-                <div class="alt-item left fade-in">
-                    <div class="alt-dot bg-teal-500" style="box-shadow:0 0 0 3px #14b8a6;"></div>
+                <div class="snake-item fade-in" style="--c:#14b8a6" data-icon="⚙️">
+                    <div class="snake-dot bg-teal-500" style="box-shadow:0 0 0 3px #14b8a6;"></div>
                     <div class="alt-card">
-                        <span class="text-xs font-semibold text-teal-700 bg-teal-100 px-2 py-1 rounded-full">Présent</span>
-                        <h3 class="text-base md:text-lg font-semibold text-gray-900 mt-2">Référent technique R&amp;D — Atelier Busch</h3>
+                        <span class="text-xs font-semibold text-teal-700 bg-teal-100 px-2 py-1 rounded-full">Août 2026 – Présent</span>
+                        <h3 class="text-base md:text-lg font-semibold text-gray-900 mt-2">Référent technique R&amp;D — Ateliers Busch</h3>
                         <p class="text-gray-500 text-sm mt-1">
-                            Référent technique des pompes à vide à vis sèche au sein du département R&amp;D d'Atelier Busch,
-                            à Chevenez. Accompagnement technique du développement et de l'amélioration continue de cette technologie.
+                            Pompes à vide à vis sèche COBRA, département R&amp;D, Chevenez.
                         </p>
+                        <a href="projets-busch.html" class="toggle-plus-btn" style="text-decoration:none;">
+                            <span class="toggle-plus-icon">+</span><span>Voir les détails</span>
+                        </a>
                     </div>
                 </div>
-
                 <!-- 1 : HEIA-FR -->
-                <div class="alt-item right fade-in">
-                    <div class="alt-dot bg-purple-500" style="box-shadow:0 0 0 3px #a855f7;"></div>
+                <div class="snake-item fade-in" style="--c:#a855f7" data-icon="🎓">
+                    <div class="snake-dot bg-purple-500" style="box-shadow:0 0 0 3px #a855f7;"></div>
                     <div class="alt-card">
-                        <span class="text-xs font-semibold text-purple-600 bg-purple-100 px-2 py-1 rounded-full">2023 – Présent</span>
+                        <span class="text-xs font-semibold text-purple-600 bg-purple-100 px-2 py-1 rounded-full">2023 – 2026</span>
                         <h3 class="text-base md:text-lg font-semibold text-gray-900 mt-2">Bachelor Génie Mécanique — HEIA-FR</h3>
                         <p class="text-gray-500 text-sm mt-1">
-                            Cursus bilingue français-allemand. Projets académiques : rétro-ingénierie d'un compresseur,
-                            robot Eurobot, site web Lachat Métal. 
+                            Bachelor bilingue français-allemand. Compresseur, Eurobot, site Lachat Métal.
                         </p>
                         <a href="projets-heia.html" class="toggle-plus-btn" style="text-decoration:none;">
                             <span class="toggle-plus-icon">+</span><span>Voir les projets</span>
                         </a>
                     </div>
                 </div>
-
                 <!-- 2 : Lieutenant -->
-                <div class="alt-item left fade-in delay-1">
-                    <div class="alt-dot bg-red-500" style="box-shadow:0 0 0 3px #ef4444;"></div>
+                <div class="snake-item fade-in" style="--c:#ef4444" data-icon="🎖️">
+                    <div class="snake-dot bg-red-500" style="box-shadow:0 0 0 3px #ef4444;"></div>
                     <div class="alt-card">
                         <span class="text-xs font-semibold text-red-600 bg-red-100 px-2 py-1 rounded-full">2022 - 2023</span>
                         <h3 class="text-base md:text-lg font-semibold text-gray-900 mt-2">Lieutenant — Armée Suisse</h3>
                         <p class="text-gray-500 text-sm mt-1">
-                            Promotion au grade de Lieutenant après l'école d'officiers. Commandement d'une section de
-                            30 soldats pendant 19 semaines. Obtention du Certificat de Conduite Niveau 1 de l'ASC. Permis C1E &amp; D1E également obtenus.
+                            Chef de section : 30 soldats, 19 semaines. Certificat de Conduite ASC niveau 1.
                         </p>
                         <a href="projets-armee.html" class="toggle-plus-btn" style="text-decoration:none;">
                             <span class="toggle-plus-icon">+</span><span>Voir les projets</span>
                         </a>
                     </div>
                 </div>
-
                 <!-- 3 : Berlin & CNC -->
-                <div class="alt-item right fade-in delay-2">
-                    <div class="alt-dot bg-orange-500" style="box-shadow:0 0 0 3px #f97316;"></div>
+                <div class="snake-item fade-in" style="--c:#f97316" data-icon="🛠️">
+                    <div class="snake-dot bg-orange-500" style="box-shadow:0 0 0 3px #f97316;"></div>
                     <div class="alt-card">
                         <span class="text-xs font-semibold text-orange-600 bg-orange-100 px-2 py-1 rounded-full">2021 – 2022</span>
                         <h3 class="text-base md:text-lg font-semibold text-gray-900 mt-2">Semestre à Berlin &amp; Stage CNC</h3>
                         <p class="text-gray-500 text-sm mt-1">
-                            Perfectionnement en allemand à Berlin, suivi d'un stage de 4 mois en tant qu'opérateur CNC
-                            chez Promess Fertigung GmbH.
+                            Allemand à Berlin, puis 4 mois d'opérateur CNC chez Promess Fertigung GmbH.
                         </p>
                         <a href="projets-berlin.html" class="toggle-plus-btn" style="text-decoration:none;">
                             <span class="toggle-plus-icon">+</span><span>Voir les projets</span>
                         </a>
                     </div>
                 </div>
-
                 <!-- 4 : CFC & Maturité -->
-                <div class="alt-item left fade-in delay-1">
-                    <div class="alt-dot bg-blue-500" style="box-shadow:0 0 0 3px #3b82f6;"></div>
+                <div class="snake-item fade-in" style="--c:#3b82f6" data-icon="⌚">
+                    <div class="snake-dot bg-blue-500" style="box-shadow:0 0 0 3px #3b82f6;"></div>
                     <div class="alt-card">
                         <span class="text-xs font-semibold text-blue-600 bg-blue-100 px-2 py-1 rounded-full">2017 – 2021</span>
                         <h3 class="text-base md:text-lg font-semibold text-gray-900 mt-2">CFC &amp; Maturité Professionnelle</h3>
                         <p class="text-gray-500 text-sm mt-1">
-                            Dessinateur en construction microtechnique chez Simon &amp; Membrez SA (Blancpain).
-                            Formation à la précision horlogère avec CATIA V5, incluant les bases et les applications horlogères, ainsi que l'obtention de la maturité professionnelle technique.
+                            Dessinateur en construction microtechnique chez Simon &amp; Membrez SA (Blancpain). Maturité professionnelle technique.
                         </p>
                         <a href="projets-cfc.html" class="toggle-plus-btn" style="text-decoration:none;">
                             <span class="toggle-plus-icon">+</span><span>Voir les projets</span>
                         </a>
                     </div>
                 </div>
-
                 <!-- 5 : École obligatoire -->
-                <div class="alt-item right fade-in delay-2">
-                    <div class="alt-dot bg-gray-500" style="box-shadow:0 0 0 3px #6b7280;"></div>
+                <div class="snake-item fade-in" style="--c:#6b7280" data-icon="🏫">
+                    <div class="snake-dot bg-gray-500" style="box-shadow:0 0 0 3px #6b7280;"></div>
                     <div class="alt-card">
                         <span class="text-xs font-semibold text-gray-600 bg-gray-100 px-2 py-1 rounded-full">2006 – 2017</span>
                         <h3 class="text-base md:text-lg font-semibold text-gray-900 mt-2">École obligatoire</h3>
                         <p class="text-gray-500 text-sm mt-1">
-                            Scolarité obligatoire avec les bases de l'enseignement secondaire et la préparation au parcours professionnel.
+                            Scolarité obligatoire.
                         </p>
                     </div>
                 </div>
@@ -470,6 +501,7 @@
                     <ul class="space-y-2 text-gray-600 text-sm md:text-base">
                         <li class="flex items-center"><span class="font-bold mr-2 text-blue-500">•</span>CATIA V5 (Basic &amp; Surfacique)</li>
                         <li class="flex items-center"><span class="font-bold mr-2 text-blue-500">•</span>Siemens NX</li>
+                        <li class="flex items-center"><span class="font-bold mr-2 text-blue-500">•</span>PrePoMax (simulation FEM)</li>
                         <li class="flex items-center"><span class="font-bold mr-2 text-blue-500">•</span>Conception Mécanique</li>
                         <li class="flex items-center"><span class="font-bold mr-2 text-blue-500">•</span>Dessin Technique 2D/3D</li>
                         <li class="flex items-center"><span class="font-bold mr-2 text-blue-500">•</span>Rétro-ingénierie</li>
@@ -506,6 +538,7 @@
                         <li class="flex items-center"><span class="font-bold mr-2 text-green-500">•</span>Programmation (Python, HTML, CSS)</li>
                         <li class="flex items-center"><span class="font-bold mr-2 text-green-500">•</span>Électronique de commande</li>
                         <li class="flex items-center"><span class="font-bold mr-2 text-green-500">•</span>Suite O365, LaTeX</li>
+                        <li class="flex items-center"><span class="font-bold mr-2 text-green-500">•</span>Outils d'IA : Claude, Copilot</li>
                     </ul>
                 </div>
 
@@ -551,115 +584,59 @@
         <section id="interets">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2 text-center fade-in">En Dehors du Travail</h2>
             <p class="text-gray-500 text-center mb-7 fade-in text-sm sm:text-base">Ce qui m'anime au quotidien</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-3xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto">
 
                 <!-- Code & Automatisation -->
-                <div class="interest-card bg-white rounded-2xl shadow-md fade-in overflow-hidden">
+                <a href="code.html" class="interest-card bg-white rounded-2xl shadow-md fade-in overflow-hidden block" style="text-decoration:none;color:inherit;">
+                    <img src="Photos%20perso/code/outil_composite_empilement.jpg" alt="Mon application de calcul de stratifiés composites" class="w-full h-32 object-cover" style="object-position:left top;">
                     <div class="p-6 text-center">
-                        <div class="text-4xl mb-3">💻</div>
-                        <h3 class="font-semibold text-gray-900 text-base">Code &amp; Automatisation</h3>
-                        <p class="text-gray-500 text-sm mt-2">Intéressé par l'innovation je me tiens à jour des dernières tendances (IA, Automatisation)</p>
-                        <button class="toggle-plus-btn mx-auto" onclick="togglePanel('panel-code', this)" aria-expanded="false">
+                        <h3 class="font-semibold text-gray-900 text-base">Code &amp; automatisation</h3>
+                        <p class="text-gray-500 text-sm mt-2">Un calcul qui se répète ? J'écris un outil pour le faire à ma place.</p>
+                        <span class="toggle-plus-btn mx-auto">
                             <span class="toggle-plus-icon">+</span>
-                            <span class="toggle-plus-label">Voir les activités</span>
-                        </button>
+                            <span>Voir les projets</span>
+                        </span>
                     </div>
-                    <div id="panel-code" class="expand-panel px-5 pb-4">
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🌐</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Création de ce portfolio</p>
-                                <p class="text-xs text-gray-500">Design et développement web en HTML/CSS/JS</p>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🤖</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Assistant IA personnel</p>
-                                <p class="text-xs text-gray-500">Exploration de l'IA générative et automatisation de tâches</p>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🐍</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Scripts Python</p>
-                                <p class="text-xs text-gray-500">Automatisation de processus répétitifs et traitement de données</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </a>
 
                 <!-- Voyages -->
-                <div class="interest-card bg-white rounded-2xl shadow-md fade-in delay-1 overflow-hidden">
+                <a href="voyages.html" class="interest-card bg-white rounded-2xl shadow-md fade-in delay-1 overflow-hidden block" style="text-decoration:none;color:inherit;">
+                    <img src="Photos%20perso/voyages/rome.jpg" alt="Le Forum romain à Rome" class="w-full h-32 object-cover">
                     <div class="p-6 text-center">
-                        <div class="text-4xl mb-3">✈️</div>
                         <h3 class="font-semibold text-gray-900 text-base">Voyages</h3>
-                        <p class="text-gray-500 text-sm mt-2">Découvrir d'autres cultures et mentalités — Berlin n'était qu'un début</p>
-                        <button class="toggle-plus-btn mx-auto" onclick="togglePanel('panel-voyages', this)" aria-expanded="false">
+                        <p class="text-gray-500 text-sm mt-2">Berlin, Rome, Naples, les Cinque Terre, Dublin, Londres, Amsterdam… et la liste continue.</p>
+                        <span class="toggle-plus-btn mx-auto">
                             <span class="toggle-plus-icon">+</span>
-                            <span class="toggle-plus-label">Voir les activités</span>
-                        </button>
+                            <span>Voir les photos</span>
+                        </span>
                     </div>
-                    <div id="panel-voyages" class="expand-panel px-5 pb-4">
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🇩🇪</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Semestre à Berlin</p>
-                                <p class="text-xs text-gray-500">Immersion linguistique et culturelle en Allemagne</p>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🗺️</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Road trips en Europe</p>
-                                <p class="text-xs text-gray-500">Exploration de différents pays et cultures européens</p>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🌍</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Découverte de nouvelles langues</p>
-                                <p class="text-xs text-gray-500">Anglais, allemand — et toujours curieux d'en apprendre plus</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </a>
 
                 <!-- Sport -->
-                <div class="interest-card bg-white rounded-2xl shadow-md fade-in delay-2 overflow-hidden">
+                <a href="sport.html" class="interest-card bg-white rounded-2xl shadow-md fade-in delay-2 overflow-hidden block" style="text-decoration:none;color:inherit;">
+                    <img src="Photos%20perso/sport/ski.jpg" alt="Clarence à ski au-dessus d'une mer de brouillard" class="w-full h-32 object-cover" style="object-position:center 27%;">
                     <div class="p-6 text-center">
-                        <div class="text-4xl mb-3">🏃</div>
                         <h3 class="font-semibold text-gray-900 text-base">Sport</h3>
-                        <p class="text-gray-500 text-sm mt-2">Course à pied et randonnée pour me ressourcer, foot et hockey pour le plaisir</p>
-                        <button class="toggle-plus-btn mx-auto" onclick="togglePanel('panel-sport', this)" aria-expanded="false">
+                        <p class="text-gray-500 text-sm mt-2">Ski l'hiver, randonnée l'été, et dans les gradins toute l'année, de Gottéron à Kaiserslautern.</p>
+                        <span class="toggle-plus-btn mx-auto">
                             <span class="toggle-plus-icon">+</span>
-                            <span class="toggle-plus-label">Voir les activités</span>
-                        </button>
+                            <span>Voir les photos</span>
+                        </span>
                     </div>
-                    <div id="panel-sport" class="expand-panel px-5 pb-4">
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🏃</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Course à pied</p>
-                                <p class="text-xs text-gray-500">Sortie régulières pour garder la forme et me vider la tête</p>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">🏔️</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Randonnée en montagne</p>
-                                <p class="text-xs text-gray-500">Escapades dans les Alpes suisses pour me ressourcer</p>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <span class="text-lg flex-shrink-0">⚽</span>
-                            <div>
-                                <p class="text-sm font-semibold text-gray-800">Football &amp; Hockey sur glace</p>
-                                <p class="text-xs text-gray-500">Sports d'équipe pour le plaisir et la cohésion</p>
-                            </div>
-                        </div>
+                </a>
+
+                <!-- Musique & concerts -->
+                <a href="musique.html" class="interest-card bg-white rounded-2xl shadow-md fade-in delay-3 overflow-hidden block" style="text-decoration:none;color:inherit;">
+                    <img src="Photos%20perso/musique/rammstein.jpg" alt="Concert de Rammstein avec la scène en flammes" class="w-full h-32 object-cover" style="object-position:center 40%;">
+                    <div class="p-6 text-center">
+                        <h3 class="font-semibold text-gray-900 text-base">Musique &amp; concerts</h3>
+                        <p class="text-gray-500 text-sm mt-2">Du Paléo aux flammes de Rammstein : rien ne vaut un concert en vrai.</p>
+                        <span class="toggle-plus-btn mx-auto">
+                            <span class="toggle-plus-icon">+</span>
+                            <span>Voir les photos</span>
+                        </span>
                     </div>
-                </div>
+                </a>
 
             </div>
         </section>
@@ -915,6 +892,147 @@
             }
             function tick() { if (!paused) type(); }
             setTimeout(tick, 700);
+        })();
+
+        // ----------------------------------------------------------------
+        // PARCOURS EN ZIGZAG
+        // ----------------------------------------------------------------
+        (function () {
+            const snake = document.getElementById('snake');
+            if (!snake) return;
+            const group = document.getElementById('snake-lines');
+            const items = Array.from(snake.querySelectorAll('.snake-item'));
+            const NS = 'http://www.w3.org/2000/svg';
+            let shown = false;
+
+            function layout() {
+                const two = window.innerWidth >= 768;
+                snake.classList.toggle('zig', two);
+                snake.classList.toggle('single', !two);
+                items.forEach((it, i) => {
+                    if (two) {
+                        // cartes alternées gauche / droite, chacune décalée d'une demi-hauteur
+                        it.style.gridColumn = String(i % 2 + 1);
+                        it.style.gridRow = (i + 1) + ' / span 2';
+                        it.classList.toggle('side-left',  i % 2 === 0);
+                        it.classList.toggle('side-right', i % 2 === 1);
+                    } else {
+                        it.style.gridColumn = '1';
+                        it.style.gridRow = String(i + 1);
+                        it.classList.remove('side-left', 'side-right');
+                    }
+                });
+                return two;
+            }
+
+            // position d'une carte dans le conteneur, sans l'effet de fondu
+            function box(it) {
+                const c = it.querySelector('.alt-card');
+                return { l: it.offsetLeft + c.offsetLeft, t: it.offsetTop + c.offsetTop,
+                         w: c.offsetWidth, h: c.offsetHeight };
+            }
+
+            // une forme différente pour chaque trait (du bas vers le haut)
+            const SHAPES = [
+                { wave: { amp: 16, periods: 1.5 } },                                        // vague douce
+                { loops: [{ c: 0.38, w: 0.20, R: 26, up:  1 }] },                           // grande boucle
+                { loops: [{ c: 0.33, w: 0.13, R: 14, up:  1 }, { c: 0.63, w: 0.13, R: 14, up: 1 }] }, // double boucle
+                { loops: [{ c: 0.58, w: 0.18, R: 22, up: -1 }], wave: { amp: 8, periods: 1 } },     // boucle par en dessous
+                { wave: { amp: 10, periods: 2.5 }, loops: [{ c: 0.74, w: 0.14, R: 17, up: 1 }] }      // ondulé + boucle finale
+            ];
+
+            // trait qui va de S vers E selon une forme donnée
+            function snakePath(S, E, shape) {
+                const dir = E.x > S.x ? 1 : -1, n = 260;
+                const ease = t => t * t * (3 - 2 * t);
+                let d = '';
+                for (let k = 0; k <= n; k++) {
+                    const t = k / n;
+                    let x = S.x + (E.x - S.x) * t;
+                    let y = S.y + (E.y - S.y) * ease(t);
+                    if (shape.wave) {
+                        y += shape.wave.amp * Math.sin(2 * Math.PI * shape.wave.periods * t) * Math.sin(Math.PI * t);
+                    }
+                    (shape.loops || []).forEach(L => {
+                        const u = (t - (L.c - L.w / 2)) / L.w;
+                        if (u > 0 && u < 1) {
+                            const th = 2 * Math.PI * ease(u);
+                            x += dir * L.R * Math.sin(th);
+                            y -= L.up * L.R * (1 - Math.cos(th));
+                        }
+                    });
+                    d += (k ? ' L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1);
+                }
+                return d;
+            }
+
+            function arrowMarker(id, color) {
+                const m = document.createElementNS(NS, 'marker');
+                m.setAttribute('id', id); m.setAttribute('viewBox', '0 0 10 10');
+                m.setAttribute('refX', '8'); m.setAttribute('refY', '5');
+                m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7');
+                m.setAttribute('orient', 'auto');
+                const ph = document.createElementNS(NS, 'path');
+                ph.setAttribute('d', 'M 0 1 L 9 5 L 0 9');
+                ph.setAttribute('fill', 'none'); ph.setAttribute('stroke', color);
+                ph.setAttribute('stroke-width', '1.8'); ph.setAttribute('stroke-linecap', 'round'); ph.setAttribute('stroke-linejoin', 'round');
+                m.appendChild(ph);
+                return m;
+            }
+
+            function draw() {
+                const two = layout();
+                group.innerHTML = '';
+                const defs = document.createElementNS(NS, 'defs');
+                group.appendChild(defs);
+                const bx = items.map(box);
+                const n = items.length;
+                // du plus ancien (en bas) vers le plus récent (en haut)
+                for (let i = n - 1, step = 0; i > 0; i--, step++) {
+                    const B = bx[i], A = bx[i - 1];            // B = étape d'avant, A = étape suivante
+                    const color = getComputedStyle(items[i - 1]).getPropertyValue('--c').trim() || '#64748b';
+                    let d;
+                    if (two) {
+                        const bLeft = items[i].classList.contains('side-left');
+                        const S = { x: bLeft ? B.l + B.w + 6 : B.l - 6, y: B.t + 30 };
+                        const E = { x: bLeft ? A.l - 10 : A.l + A.w + 10, y: A.t + A.h * 0.62 };
+                        d = snakePath(S, E, SHAPES[step % SHAPES.length]);
+                    } else {
+                        const lx = B.l - 21;                     // axe des points, à gauche des cartes
+                        d = 'M ' + lx + ' ' + (B.t - 2) + ' L ' + lx + ' ' + (A.t + 34);
+                    }
+                    const id = 'snake-arrow-' + i;
+                    defs.appendChild(arrowMarker(id, color));
+                    const p = document.createElementNS(NS, 'path');
+                    p.setAttribute('d', d);
+                    p.setAttribute('class', 'link');
+                    p.setAttribute('stroke', color);
+                    p.setAttribute('marker-end', 'url(#' + id + ')');
+                    group.appendChild(p);
+                    const len = p.getTotalLength();
+                    p.style.strokeDasharray = len;
+                    p.style.strokeDashoffset = shown ? 0 : len;
+                    p.dataset.step = step;
+                }
+            }
+
+            draw();
+            window.addEventListener('resize', draw);
+            window.addEventListener('load', draw);
+
+            new IntersectionObserver((entries, obs) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        draw();
+                        requestAnimationFrame(() => group.querySelectorAll('path.link').forEach(p => {
+                            p.style.transition = 'stroke-dashoffset .7s ease ' + (p.dataset.step * 0.35) + 's';
+                            p.style.strokeDashoffset = 0;
+                        }));
+                        shown = true;
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.15 }).observe(snake);
         })();
     </script>
 </body>

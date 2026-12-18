@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Code & automatisation — Clarence Borne</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232563eb'/><text x='16' y='22' font-family='Inter,sans-serif' font-size='14' font-weight='800' fill='white' text-anchor='middle'>CB</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .hero-project { background: linear-gradient(135deg, #eef2ff 0%, #c7d2fe 45%, #f5f3ff 100%); }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 6px; color: #2563eb; font-weight: 600; font-size: 0.875rem;
+            padding: 8px 16px; border: 1.5px solid #bfdbfe; border-radius: 99px; background: white;
+            text-decoration: none; transition: background 0.2s, border-color 0.2s;
+        }
+        .back-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+
+        /* Galerie : les photos gardent leur format (paysage ou portrait) */
+        .gallery { column-count: 1; column-gap: 1.5rem; }
+        @media (min-width: 640px)  { .gallery { column-count: 2; } }
+        @media (min-width: 1024px) { .gallery { column-count: 2; } }
+        .photo { break-inside: avoid; margin-bottom: 1.5rem; }
+        .photo button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+        .photo img {
+            width: 100%; height: auto; display: block; border-radius: 0.9rem;
+            box-shadow: 0 6px 18px rgba(15,23,42,.10); transition: transform .3s ease, box-shadow .3s ease;
+        }
+        @media (hover: hover) {
+            .photo button:hover img { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15,23,42,.16); }
+        }
+        .photo figcaption { padding: 0.65rem 0.2rem 0; }
+        .photo .place { font-weight: 700; color: #111827; }
+        .photo .country { color: #6b7280; font-weight: 500; }
+        .photo .note { font-size: 0.85rem; color: #6b7280; margin-top: 0.15rem; line-height: 1.4; }
+
+        /* Agrandissement */
+        #lightbox { position: fixed; inset: 0; background: rgba(15,23,42,.9); display: none; align-items: center;
+                    justify-content: center; flex-direction: column; padding: 1.5rem; z-index: 50; cursor: zoom-out; }
+        #lightbox.open { display: flex; }
+        #lightbox img { max-width: 100%; max-height: 82vh; border-radius: 0.6rem; }
+        #lightbox p { color: #e5e7eb; margin-top: 0.9rem; font-weight: 600; text-align: center; }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-gray-50">
+
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-lg fixed w-full z-20 top-0">
+        <div class="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+            <h1 class="text-xl sm:text-2xl font-bold">
+                <a href="index.html" class="hover:opacity-80 transition-opacity">Clarence Borne</a>
+            </h1>
+            <a href="index.html#interets" class="back-btn" style="background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.4); color:white;">
+                ← Retour
+            </a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-16 pb-16">
+
+        <section class="hero-project rounded-2xl sm:rounded-3xl mt-4 px-6 sm:px-10 py-10 sm:py-14 fade-in">
+            <div class="max-w-3xl">
+                <span class="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold" style="background:#e0e7ff;color:#3730a3;">En dehors du travail</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-3 leading-tight">Code &amp; automatisation</h2>
+                <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                    Je ne suis pas développeur, mais dès qu'une tâche se répète ou qu'un calcul devient pénible, j'ai le réflexe
+                    d'écrire un outil pour le faire à ma place. HTML, JavaScript, automatisation, et de plus en plus l'IA comme
+                    copilote : voici ce que ça donne.
+                </p>
+            </div>
+        </section>
+
+        <section class="mt-10">
+            <div class="gallery">
+
+                <figure class="photo fade-in">
+                    <button type="button" aria-label="Agrandir la capture du portfolio"><img src="Photos%20perso/code/portfolio.jpg" alt="Capture du portfolio : le parcours en zigzag avec ses traits en boucle" loading="lazy"></button>
+                    <figcaption>
+                        <span class="place">Ce portfolio</span> <span class="country">· HTML · CSS · JavaScript</span>
+                        <p class="note">Imaginé et construit en binôme avec l'IA, jusqu'aux traits qui serpentent d'une étape à l'autre du parcours.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="photo fade-in">
+                    <button type="button" aria-label="Agrandir la capture de l'outil de calcul composite"><img src="Photos%20perso/code/outil_composite_empilement.jpg" alt="Application Composite Expert : gestion de l'empilement des plis" loading="lazy"></button>
+                    <figcaption>
+                        <span class="place">Composite Expert</span> <span class="country">· Application web</span>
+                        <p class="note">Mon calculateur de stratifiés : on empile les plis, il sort les matrices ABD et les critères de rupture.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="photo fade-in">
+                    <button type="button" aria-label="Agrandir le schéma du workflow n8n"><img src="Photos%20perso/code/n8n_workflow.jpg" alt="Schéma d'un workflow n8n : fichier, extraction du texte, découpage, embeddings, base vectorielle et recherche" loading="lazy"></button>
+                    <figcaption>
+                        <span class="place">Workflow n8n</span> <span class="country">· En cours</span>
+                        <p class="note">Mon chantier du moment : automatiser l'indexation de mes fichiers par embeddings, pour pouvoir ensuite leur poser des questions. Schéma de principe.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="photo fade-in">
+                    <button type="button" aria-label="Agrandir la capture du site Lachat Métal"><img src="Projet/lachat-metal.png" alt="Page d'accueil du site web de Lachat Métal" loading="lazy"></button>
+                    <figcaption>
+                        <span class="place">Site de Lachat Métal</span> <span class="country">· Projet web</span>
+                        <p class="note">Un vrai site pour une vraie entreprise : de la maquette jusqu'à la mise en ligne.</p>
+                    </figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <div class="mt-6 fade-in">
+            <a href="index.html#interets" class="back-btn">← Retour à la page d'accueil</a>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white px-6 py-8 mt-8">
+        <div class="container mx-auto text-center">
+            <p class="text-base font-semibold mb-1">Clarence Borne</p>
+            <p class="text-gray-400 text-sm">Ingénieur mécanique · Jura, Suisse</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+        <img src="" alt="">
+        <p></p>
+    </div>
+
+    <script>
+        // Apparition au défilement
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); fadeObserver.unobserve(entry.target); }
+            });
+        }, { threshold: 0.05 });
+        document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+        // Agrandissement des photos
+        const lb = document.getElementById('lightbox');
+        const lbImg = lb.querySelector('img');
+        const lbTxt = lb.querySelector('p');
+        document.querySelectorAll('.photo button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const img = btn.querySelector('img');
+                const fig = btn.closest('figure');
+                lbImg.src = img.src; lbImg.alt = img.alt;
+                lbTxt.textContent = fig.querySelector('.place').textContent + ' ' + fig.querySelector('.country').textContent;
+                lb.classList.add('open');
+            });
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    </script>
+</body>
+</html>
